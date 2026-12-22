@@ -37,12 +37,20 @@ export default function GradesPage() {
             Theo dõi điểm quá trình, giữa kỳ, cuối kỳ, điểm hệ 4 và xếp loại tích lũy
           </p>
         </div>
-        <button
-          onClick={() => window.print()}
-          className="no-print inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-lg"
-        >
-          <Printer className="w-4 h-4" /> In bảng điểm
-        </button>
+        <div className="no-print flex items-center gap-2">
+          <a
+            href="/api/export?type=grades"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg"
+          >
+            Xuất CSV
+          </a>
+          <button
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-lg"
+          >
+            <Printer className="w-4 h-4" /> In bảng điểm
+          </button>
+        </div>
       </div>
 
       {summary && (

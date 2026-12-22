@@ -81,12 +81,20 @@ export default function AdminUsersPage() {
           </h1>
           <p className="text-sm text-slate-500">Tạo tài khoản, phân quyền, khóa/mở khóa và cấp lại mật khẩu</p>
         </div>
-        <button
-          onClick={() => setShowForm(!showForm)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium rounded-lg"
-        >
-          <Plus className="w-4 h-4" /> Thêm người dùng
-        </button>
+        <div className="flex items-center gap-2">
+          <a
+            href="/api/export?type=users"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg"
+          >
+            Xuất CSV
+          </a>
+          <button
+            onClick={() => setShowForm(!showForm)}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white text-sm font-medium rounded-lg"
+          >
+            <Plus className="w-4 h-4" /> Thêm người dùng
+          </button>
+        </div>
       </div>
 
       {showForm && (

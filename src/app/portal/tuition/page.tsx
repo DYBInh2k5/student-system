@@ -48,14 +48,22 @@ export default function TuitionPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-          <CreditCard className="w-5 h-5 text-blue-600" />
-          Quản lý Học phí &amp; Công nợ
-        </h1>
-        <p className="text-sm text-slate-500">
-          Học phí được tính tự động theo số tín chỉ đã đăng ký trong từng học kỳ
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <CreditCard className="w-5 h-5 text-blue-600" />
+            Quản lý Học phí &amp; Công nợ
+          </h1>
+          <p className="text-sm text-slate-500">
+            Học phí được tính tự động theo số tín chỉ đã đăng ký trong từng học kỳ
+          </p>
+        </div>
+        <a
+          href="/api/export?type=tuition"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg w-fit"
+        >
+          Xuất CSV
+        </a>
       </div>
 
       {msg && (
