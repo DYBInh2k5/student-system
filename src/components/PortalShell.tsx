@@ -112,11 +112,13 @@ export default function PortalShell({
       >
         <div className="h-16 px-5 flex items-center justify-between border-b border-slate-100">
           <Link href="/portal" className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-blue-600 rounded-lg text-white">
-              <GraduationCap className="w-5 h-5" />
-            </div>
+            <img
+              src="/images/educore-logo.jpg"
+              alt="EduCore"
+              className="w-9 h-9 rounded-lg object-cover border border-slate-200"
+            />
             <div>
-              <div className="font-bold text-sm text-slate-900">EduCore</div>
+              <div className="font-bold text-sm text-slate-900 leading-tight">EduCore</div>
               <div className="text-[11px] text-slate-500">Academic Portal</div>
             </div>
           </Link>
