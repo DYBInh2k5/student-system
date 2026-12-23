@@ -19,6 +19,8 @@ import {
   Menu,
   X,
   Clock,
+  FolderOpen,
+  BarChart3,
 } from "lucide-react";
 
 export interface PortalUser {
@@ -64,18 +66,23 @@ export default function PortalShell({
       { href: "/portal/exams", label: "Lịch thi", icon: Calendar },
       { href: "/portal/grades", label: "Bảng điểm & GPA", icon: FileSpreadsheet },
       { href: "/portal/attendance", label: "Điểm danh", icon: ClipboardCheck },
+      { href: "/portal/materials", label: "Tài liệu học tập", icon: FolderOpen },
       { href: "/portal/tuition", label: "Học phí", icon: CreditCard }
     );
   } else if (user.role === "LECTURER") {
     navItems.push(
       { href: "/portal/lecturer/grades", label: "Lớp & Nhập điểm", icon: FileSpreadsheet },
       { href: "/portal/lecturer/attendance", label: "Điểm danh lớp", icon: ClipboardCheck },
+      { href: "/portal/materials", label: "Tài liệu giảng dạy", icon: FolderOpen },
+      { href: "/portal/analytics", label: "Thống kê phổ điểm", icon: BarChart3 },
       { href: "/portal/exams", label: "Lịch coi thi", icon: Calendar }
     );
   } else if (user.role === "ADMIN") {
     navItems.push(
       { href: "/portal/admin/users", label: "Quản lý tài khoản", icon: Users },
       { href: "/portal/admin/academics", label: "Môn học & Lớp HP", icon: Settings },
+      { href: "/portal/materials", label: "Kho tài liệu", icon: FolderOpen },
+      { href: "/portal/analytics", label: "Thống kê đào tạo", icon: BarChart3 },
       { href: "/portal/exams", label: "Quản lý lịch thi", icon: Calendar },
       { href: "/portal/tuition", label: "Quản lý học phí", icon: CreditCard }
     );

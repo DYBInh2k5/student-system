@@ -74,14 +74,22 @@ export default function ExamsPage() {
           </h1>
           <p className="text-sm text-slate-500">Thông tin ngày thi, giờ thi, phòng thi và hình thức thi</p>
         </div>
-        {role === "ADMIN" && (
-          <button
-            onClick={() => setShowForm(!showForm)}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg"
+        <div className="flex items-center gap-2">
+          <a
+            href="/api/exams/ics"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-lg"
           >
-            <Plus className="w-4 h-4" /> Thêm lịch thi
-          </button>
-        )}
+            <Calendar className="w-4 h-4 text-blue-600" /> Đồng bộ Lịch (.ics)
+          </a>
+          {role === "ADMIN" && (
+            <button
+              onClick={() => setShowForm(!showForm)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg"
+            >
+              <Plus className="w-4 h-4" /> Thêm lịch thi
+            </button>
+          )}
+        </div>
       </div>
 
       {showForm && role === "ADMIN" && (

@@ -40,6 +40,7 @@ model User {
   tuitionInvoices  TuitionInvoice[] @relation("StudentInvoices")
   announcements    Announcement[]   @relation("AuthorAnnouncements")
   auditLogs        AuditLog[]       @relation("ActorLogs")
+  materials        CourseMaterial[] @relation("AuthorMaterials")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -93,11 +94,39 @@ model ClassSection {
   maxCapacity Int      @default(50)
   status      String   @default("OPEN") // OPEN | CLOSED | COMPLETED
 
-  enrollments   Enrollment[]
-  exams         ExamSchedule[]
-  attendances   Attendance[]
-  announcements Announcement[]
-  createdAt     DateTime @default(now())
+  enrollments        Enrollment[]
+  exams              ExamSchedule[]
+  attendances        Attendance[]
+  attendanceSessions AttendanceSession[]
+  materials          CourseMaterial[]
+  announcements      Announcement[]
+  createdAt          DateTime       @default(now())
+}
+
+model AttendanceSession {
+  id          String       @id @default(cuid())
+  sectionId   String
+  section     ClassSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  sessionDate String
+  code        String
+  expiresAt   DateTime
+  createdById String
+  createdAt   DateTime     @default(now())
+
+  @@unique([sectionId, sessionDate])
+}
+
+model CourseMaterial {
+  id          String       @id @default(cuid())
+  sectionId   String
+  section     ClassSection @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  title       String
+  url         String
+  type        String       @default("DRIVE") // DRIVE | DOCS | SLIDE | LINK
+  description String?
+  authorId    String
+  author      User         @relation("AuthorMaterials", fields: [authorId], references: [id])
+  createdAt   DateTime     @default(now())
 }
 
 model Enrollment {

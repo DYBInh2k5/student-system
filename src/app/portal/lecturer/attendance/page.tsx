@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ClipboardCheck, Save, CheckCircle2 } from "lucide-react";
+import { ClipboardCheck, Save, CheckCircle2, QrCode } from "lucide-react";
 
 export default function LecturerAttendancePage() {
   const [sections, setSections] = useState<any[]>([]);
@@ -11,6 +11,7 @@ export default function LecturerAttendancePage() {
   );
   const [rows, setRows] = useState<any[]>([]);
   const [msg, setMsg] = useState("");
+  const [qrInfo, setQrInfo] = useState<{ code: string; qrDataUrl: string; expiresAt: string } | null>(null);
 
   useEffect(() => {
     fetch("/api/sections?mine=true")
@@ -47,6 +48,23 @@ export default function LecturerAttendancePage() {
   useEffect(() => {
     if (selectedId) loadSession(selectedId, sessionDate);
   }, [selectedId, sessionDate]);
+
+  async function generateQR() {
+    if (!selectedId) return;
+    const res = await fetch("/api/attendance/qr", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sectionId: selectedId, sessionDate }),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      setQrInfo({
+        code: data.session.code,
+        qrDataUrl: data.qrDataUrl,
+        expiresAt: data.session.expiresAt,
+      });
+    }
+  }
 
   async function handleSave() {
     setMsg("");
@@ -97,8 +115,36 @@ export default function LecturerAttendancePage() {
             onChange={(e) => setSessionDate(e.target.value)}
             className="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm"
           />
+          <button
+            type="button"
+            onClick={generateQR}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg"
+          >
+            <QrCode className="w-4 h-4" /> Tạo mã QR điểm danh
+          </button>
         </div>
       </div>
+
+      {qrInfo && (
+        <div className="bg-white p-5 rounded-2xl border border-blue-200 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+          <img
+            src={qrInfo.qrDataUrl}
+            alt="QR Check-in"
+            className="w-36 h-36 rounded-xl border border-slate-200"
+          />
+          <div className="space-y-1.5 text-center sm:text-left">
+            <div className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+              Mã điểm danh trực tiếp (Hiệu lực 30 phút)
+            </div>
+            <div className="text-3xl font-mono font-bold tracking-widest text-slate-900">
+              {qrInfo.code}
+            </div>
+            <p className="text-xs text-slate-500">
+              Sinh viên đăng nhập mục <strong>Điểm danh</strong> và nhập mã này để tự xác nhận có mặt ngày {sessionDate}.
+            </p>
+          </div>
+        </div>
+      )}
 
       {msg && (
         <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm flex items-center gap-2">
